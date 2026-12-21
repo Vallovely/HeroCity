@@ -1,0 +1,7 @@
+# Generated and local artifacts
+__pycache__/
+*.py[cod]
+*.synctex.gz
+.github/modernize/.runtime/
+*.zip
+*.ogg

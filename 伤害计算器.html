@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Minecraft 1.12.2 护甲计算器</title>
+<style>
+:root {
+    --bg-main: #f4f1eb;
+    --card-bg: #ffffff;
+    --border: #cbd5e1;
+    --border-dark: #64748b;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --accent: #f59e0b;
+    --danger: #dc2626;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background: var(--bg-main);
+    color: var(--text-main);
+}
+
+h2 {
+    margin-top: 0;
+    color: #1e293b;
+    border-left: 6px solid var(--accent);
+    padding-left: 12px;
+    font-size: 1.5rem;
+}
+
+.global-panel {
+    background: var(--card-bg);
+    padding: 16px 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.global-panel label {
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+input {
+    background-color: #f8fafc;
+    color: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.global-panel input {
+    width: 70px;
+    padding: 6px 8px;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+.btn-primary:hover {
+    background: var(--primary-hover);
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.3);
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: white;
+    padding: 6px 12px;
+}
+.btn-danger:hover {
+    background: #b91c1c;
+}
+
+#instances-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.instance-row {
+    background: var(--card-bg);
+    padding: 14px 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 16px;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--primary);
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.input-group label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.instance-row input[type="text"] {
+    width: 140px;
+    padding: 6px 8px;
+    color: var(--primary);
+    font-size: 0.95rem;
+}
+
+.instance-row input[type="number"] {
+    width: 80px;
+    padding: 6px 8px;
+    text-align: right;
+    font-family: Consolas, monospace;
+    font-size: 0.95rem;
+}
+
+.table-wrapper {
+    background: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+}
+
+table {
+    border-collapse: collapse;
+    width: max-content;
+    font-family: Consolas, "微软雅黑", monospace;
+    font-size: 0.95rem;
+}
+
+th, td {
+    padding: 10px 14px;
+    text-align: center;
+    border: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+thead th {
+    background: #1e293b;
+    color: #f8fafc;
+    font-weight: bold;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+tbody th {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    text-align: left;
+    font-weight: bold;
+    border-right: 2px solid var(--border-dark);
+}
+
+thead th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    background: #0f172a;
+    color: #f8fafc;
+    border-right: 2px solid var(--border-dark);
+}
+
+tbody tr:nth-child(odd) {
+    background-color: #ffffff;
+}
+tbody tr:nth-child(odd) th {
+    background-color: #ffffff;
+    color: #0f172a;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #e2e8f0;
+}
+tbody tr:nth-child(even) th {
+    background-color: #e2e8f0;
+    color: #0f172a;
+}
+
+tbody tr:hover, 
+tbody tr:hover th {
+    background-color: #fef3c7 !important;
+}
+tbody tr:hover td {
+    color: #92400e !important;
+    font-weight: bold;
+}
+
+::-webkit-scrollbar {
+    height: 14px;
+}
+::-webkit-scrollbar-track {
+    background: #e2e8f0;
+    border-radius: 0 0 10px 10px;
+}
+::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border-radius: 7px;
+    border: 3px solid #e2e8f0;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+</style>
+</head>
+<body>
+
+<h2>英雄之城V 护甲曲线计算器 By神秘少女Pingluo </h2>
+
+<div class="global-panel">
+    <label>基础伤害下限: <input type="number" id="start" value="0" oninput="calc()"></label>
+    <label>基础伤害上限: <input type="number" id="end" value="100" oninput="calc()"></label>
+    <button class="btn-primary" onclick="addInstance()">+ 添加装备进行对比</button>
+</div>
+
+<div id="instances-container">
+    <!-- 这些行是手动编辑保存的初始数据，不会再被JS覆盖 -->
+    <div class="instance-row">
+        <div class="input-group">
+            <label>装备名称</label>
+            <input type="text" value="3红魔 1森林 0h" oninput="updateData(0, 'name', this.value)">
+        </div>
+        <div class="input-group">
+            <label>护甲值</label>
+            <input type="number" value="25" oninput="updateData(0, 'armor', this.value)">
+        </div>
+        <div class="input-group">
+            <label>护甲韧性</label>
+            <input type="number" value="15" oninput="updateData(0, 'toughness', this.value)">
+        </div>
+        <div class="input-group">
+            <label>伤害减免(%)</label>
+            <input type="number" value="32" oninput="updateData(0, 'protect', this.value)">
+        </div>
+        <div class="input-group">
+            <label>攻击抵抗</label>
+            <input type="number" value="8.3" oninput="updateData(0, 'atkRes', this.value)">
+        </div>
+        <div class="input-group">
+            <label>怪物攻击抵抗</label>
+            <input type="number" value="2.4" oninput="updateData(0, 'mobRes', this.value)">
+        </div>
+        <div class="input-group" style="margin-left: auto; justify-content: center;">
+            <button class="btn-danger" onclick="removeInstance(0)">删除</button>
+        </div>
+    </div>
+    <div class="instance-row">
+        <div class="input-group">
+            <label>装备名称</label>
+            <input type="text" value="2红魔 2森林 0.25h" oninput="updateData(1, 'name', this.value)">
+        </div>
+        <div class="input-group">
+            <label>护甲值</label>
+            <input type="number" value="25" oninput="updateData(1, 'armor', this.value)">
+        </div>
+        <div class="input-group">
+            <label>护甲韧性</label>
+            <input type="number" value="15" oninput="updateData(1, 'toughness', this.value)">
+        </div>
+        <div class="input-group">
+            <label>伤害减免(%)</label>
+            <input type="number" value="32" oninput="updateData(1, 'protect', this.value)">
+        </div>
+        <div class="input-group">
+            <label>攻击抵抗</label>
+            <input type="number" value="8.6" oninput="updateData(1, 'atkRes', this.value)">
+        </div>
+        <div class="input-group">
+            <label>怪物攻击抵抗</label>
+            <input type="number" value="4.4" oninput="updateData(1, 'mobRes', this.value)">
+        </div>
+        <div class="input-group" style="margin-left: auto; justify-content: center;">
+            <button class="btn-danger" onclick="removeInstance(1)">删除</button>
+        </div>
+    </div>
+    <div class="instance-row">
+        <div class="input-group">
+            <label>装备名称</label>
+            <input type="text" value="4森林 咏春开荒 0.1h" oninput="updateData(2, 'name', this.value)">
+        </div>
+        <div class="input-group">
+            <label>护甲值</label>
+            <input type="number" value="25" oninput="updateData(2, 'armor', this.value)">
+        </div>
+        <div class="input-group">
+            <label>护甲韧性</label>
+            <input type="number" value="15" oninput="updateData(2, 'toughness', this.value)">
+        </div>
+        <div class="input-group">
+            <label>伤害减免(%)</label>
+            <input type="number" value="32" oninput="updateData(2, 'protect', this.value)">
+        </div>
+        <div class="input-group">
+            <label>攻击抵抗</label>
+            <input type="number" value="9" oninput="updateData(2, 'atkRes', this.value)">
+        </div>
+        <div class="input-group">
+            <label>怪物攻击抵抗</label>
+            <input type="number" value="1.9" oninput="updateData(2, 'mobRes', this.value)">
+        </div>
+        <div class="input-group" style="margin-left: auto; justify-content: center;">
+            <button class="btn-danger" onclick="removeInstance(2)">删除</button>
+        </div>
+    </div>
+    <div class="instance-row">
+        <div class="input-group">
+            <label>装备名称</label>
+            <input type="text" value="4机械 咏春毕业 0.45h" oninput="updateData(3, 'name', this.value)">
+        </div>
+        <div class="input-group">
+            <label>护甲值</label>
+            <input type="number" value="25" oninput="updateData(3, 'armor', this.value)">
+        </div>
+        <div class="input-group">
+            <label>护甲韧性</label>
+            <input type="number" value="15" oninput="updateData(3, 'toughness', this.value)">
+        </div>
+        <div class="input-group">
+            <label>伤害减免(%)</label>
+            <input type="number" value="40" oninput="updateData(3, 'protect', this.value)">
+        </div>
+        <div class="input-group">
+            <label>攻击抵抗</label>
+            <input type="number" value="14" oninput="updateData(3, 'atkRes', this.value)">
+        </div>
+        <div class="input-group">
+            <label>怪物攻击抵抗</label>
+            <input type="number" value="2" oninput="updateData(3, 'mobRes', this.value)">
+        </div>
+        <div class="input-group" style="margin-left: auto; justify-content: center;">
+            <button class="btn-danger" onclick="removeInstance(3)">删除</button>
+        </div>
+    </div>
+    <div class="instance-row">
+        <div class="input-group">
+            <label>装备名称</label>
+            <input type="text" value="2机械 2红魔 0.5h" oninput="updateData(4, 'name', this.value)">
+        </div>
+        <div class="input-group">
+            <label>护甲值</label>
+            <input type="number" value="25" oninput="updateData(4, 'armor', this.value)">
+        </div>
+        <div class="input-group">
+            <label>护甲韧性</label>
+            <input type="number" value="15" oninput="updateData(4, 'toughness', this.value)">
+        </div>
+        <div class="input-group">
+            <label>伤害减免(%)</label>
+            <input type="number" value="32" oninput="updateData(4, 'protect', this.value)">
+        </div>
+        <div class="input-group">
+            <label>攻击抵抗</label>
+            <input type="number" value="11.4" oninput="updateData(4, 'atkRes', this.value)">
+        </div>
+        <div class="input-group">
+            <label>怪物攻击抵抗</label>
+            <input type="number" value="4.5" oninput="updateData(4, 'mobRes', this.value)">
+        </div>
+        <div class="input-group" style="margin-left: auto; justify-content: center;">
+            <button class="btn-danger" onclick="removeInstance(4)">删除</button>
+        </div>
+    </div>
+    <div class="instance-row">
+        <div class="input-group">
+            <label>装备名称</label>
+            <input type="text" value="1饕餮 3红魔" oninput="updateData(5, 'name', this.value)">
+        </div>
+        <div class="input-group">
+            <label>护甲值</label>
+            <input type="number" value="25" oninput="updateData(5, 'armor', this.value)">
+        </div>
+        <div class="input-group">
+            <label>护甲韧性</label>
+            <input type="number" value="15" oninput="updateData(5, 'toughness', this.value)">
+        </div>
+        <div class="input-group">
+            <label>伤害减免(%)</label>
+            <input type="number" value="32" oninput="updateData(5, 'protect', this.value)">
+        </div>
+        <div class="input-group">
+            <label>攻击抵抗</label>
+            <input type="number" value="8.3" oninput="updateData(5, 'atkRes', this.value)">
+        </div>
+        <div class="input-group">
+            <label>怪物攻击抵抗</label>
+            <input type="number" value="2.4" oninput="updateData(5, 'mobRes', this.value)">
+        </div>
+        <div class="input-group" style="margin-left: auto; justify-content: center;">
+            <button class="btn-danger" onclick="removeInstance(5)">删除</button>
+        </div>
+    </div>
+    <div class="instance-row">
+        <div class="input-group">
+            <label>装备名称</label>
+            <input type="text" value="对比装备 7" oninput="updateData(6, 'name', this.value)">
+        </div>
+        <div class="input-group">
+            <label>护甲值</label>
+            <input type="number" value="25" oninput="updateData(6, 'armor', this.value)">
+        </div>
+        <div class="input-group">
+            <label>护甲韧性</label>
+            <input type="number" value="15" oninput="updateData(6, 'toughness', this.value)">
+        </div>
+        <div class="input-group">
+            <label>伤害减免(%)</label>
+            <input type="number" value="32" oninput="updateData(6, 'protect', this.value)">
+        </div>
+        <div class="input-group">
+            <label>攻击抵抗</label>
+            <input type="number" value="8.3" oninput="updateData(6, 'atkRes', this.value)">
+        </div>
+        <div class="input-group">
+            <label>怪物攻击抵抗</label>
+            <input type="number" value="2.4" oninput="updateData(6, 'mobRes', this.value)">
+        </div>
+        <div class="input-group" style="margin-left: auto; justify-content: center;">
+            <button class="btn-danger" onclick="removeInstance(6)">删除</button>
+        </div>
+    </div>
+</div>
+
+<div class="table-wrapper">
+    <table id="resultTable">
+        <thead id="tableHead"></thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+</div>
+
+<script>
+// 全局变量，存储当前装备数据（由DOM读取或交互更新）
+let instances = [];
+
+/**
+ * 从页面现有 DOM 中读取所有装备行数据
+ */
+function loadInstancesFromDOM() {
+    const rows = document.querySelectorAll('#instances-container .instance-row');
+    const data = [];
+    rows.forEach(row => {
+        const inputs = row.querySelectorAll('input');
+        if (inputs.length >= 6) {
+            data.push({
+                name: inputs[0].value,
+                armor: parseFloat(inputs[1].value) || 0,
+                toughness: parseFloat(inputs[2].value) || 0,
+                protect: parseFloat(inputs[3].value) || 0,
+                atkRes: parseFloat(inputs[4].value) || 0,
+                mobRes: parseFloat(inputs[5].value) || 0
+            });
+        }
+    });
+    return data;
+}
+
+/**
+ * 根据 instances 数组重新渲染所有装备行（用于添加/删除后刷新界面）
+ */
+function renderInstances() {
+    const container = document.getElementById("instances-container");
+    container.innerHTML = "";
+
+    instances.forEach((inst, index) => {
+        let row = document.createElement("div");
+        row.className = "instance-row";
+        
+        row.innerHTML = `
+            <div class="input-group">
+                <label>装备名称</label>
+                <input type="text" value="${inst.name}" oninput="updateData(${index}, 'name', this.value)">
+            </div>
+            <div class="input-group">
+                <label>护甲值</label>
+                <input type="number" value="${inst.armor}" oninput="updateData(${index}, 'armor', this.value)">
+            </div>
+            <div class="input-group">
+                <label>护甲韧性</label>
+                <input type="number" value="${inst.toughness}" oninput="updateData(${index}, 'toughness', this.value)">
+            </div>
+            <div class="input-group">
+                <label>伤害减免(%)</label>
+                <input type="number" value="${inst.protect}" oninput="updateData(${index}, 'protect', this.value)">
+            </div>
+            <div class="input-group">
+                <label>攻击抵抗</label>
+                <input type="number" value="${inst.atkRes}" oninput="updateData(${index}, 'atkRes', this.value)">
+            </div>
+            <div class="input-group">
+                <label>怪物攻击抵抗</label>
+                <input type="number" value="${inst.mobRes}" oninput="updateData(${index}, 'mobRes', this.value)">
+            </div>
+            <div class="input-group" style="margin-left: auto; justify-content: center;">
+                ${instances.length > 1 ? `<button class="btn-danger" onclick="removeInstance(${index})">删除</button>` : `<div style="width:72px"></div>`}
+            </div>
+        `;
+        container.appendChild(row);
+    });
+    calc();
+}
+
+/**
+ * 更新某个字段的值（由输入框 oninput 触发）
+ */
+function updateData(index, field, value) {
+    if (field === 'name') {
+        instances[index][field] = value;
+    } else {
+        instances[index][field] = parseFloat(value) || 0;
+    }
+    calc();
+}
+
+/**
+ * 添加新装备（复制第一个装备的参数作为默认）
+ */
+function addInstance() {
+    let base = instances[0] || { armor: 25, toughness: 15, protect: 32, atkRes: 0, mobRes: 0 };
+    instances.push({ 
+        name: `对比装备 ${instances.length + 1}`, 
+        armor: base.armor, 
+        toughness: base.toughness, 
+        protect: base.protect, 
+        atkRes: base.atkRes, 
+        mobRes: base.mobRes 
+    });
+    renderInstances();
+}
+
+/**
+ * 删除指定索引的装备
+ */
+function removeInstance(index) {
+    instances.splice(index, 1);
+    renderInstances();
+}
+
+/**
+ * 护甲减伤计算（Minecraft 1.12.2 公式）
+ */
+function afterArmor(damage, armor, toughness){
+    if(damage <= 0) return 0;
+    let f = 2 + toughness / 4;
+    let effectiveArmor = Math.max(
+        armor / 5,
+        armor - damage / f
+    );
+    effectiveArmor = Math.min(20, effectiveArmor);
+    return damage * (1 - effectiveArmor / 25);
+}
+
+/**
+ * 核心计算函数：根据 instances 和起止伤害生成表格
+ */
+function calc() {
+    let start = parseInt(document.getElementById("start").value) || 0;
+    let end = parseInt(document.getElementById("end").value) || 100;
+    
+    if (start > end) return;
+
+    let thead = document.getElementById("tableHead");
+    let tbody = document.getElementById("tableBody");
+    
+    // 表头
+    let headHtml = `<tr><th>基础伤害 ➔</th>`;
+    for(let base = start; base <= end; base++) {
+        headHtml += `<th>${base}</th>`;
+    }
+    headHtml += `</tr>`;
+    thead.innerHTML = headHtml;
+
+    // 表体
+    let bodyHtml = "";
+    instances.forEach((inst) => {
+        bodyHtml += `<tr>`;
+        bodyHtml += `<th>${inst.name}</th>`;
+        
+        for(let base = start; base <= end; base++) {
+            let damage = ((base == 0) ? 0 : base + 1) - inst.atkRes - inst.mobRes * 2;
+            if(damage < 0) damage = 0;
+
+            damage = afterArmor(damage, inst.armor, inst.toughness);
+            damage *= (1 - inst.protect / 100.0);
+
+            bodyHtml += `<td>${damage.toFixed(3)}</td>`;
+        }
+        bodyHtml += `</tr>`;
+    });
+    
+    tbody.innerHTML = bodyHtml;
+}
+
+// 页面加载完成后，从现有 DOM 读取数据，并计算表格
+window.addEventListener('DOMContentLoaded', function() {
+    instances = loadInstancesFromDOM();
+    calc();
+});
+</script>
+
+</body>
+</html>

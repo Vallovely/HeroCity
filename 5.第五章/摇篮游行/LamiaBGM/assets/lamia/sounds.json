@@ -1,0 +1,7 @@
+{
+  "stage1_loop": {"sounds": [{"name": "lamia:stage1_loop", "stream": true}]},
+  "stage2_intro": {"sounds": [{"name": "lamia:stage2_intro", "stream": true}]},
+  "stage2_loop": {"sounds": [{"name": "lamia:stage2_loop", "stream": true}]},
+  "stage3_intro": {"sounds": [{"name": "lamia:stage3_intro", "stream": true}]},
+  "stage3_loop": {"sounds": [{"name": "lamia:stage3_loop", "stream": true}]}
+}
