@@ -20,7 +20,7 @@ function timer(e){
         var f1 = coordinate.field_72448_b;
         var f2 = coordinate.field_72449_c;
         var targetX = player.x + f * 7;
-        var targetY = player.y + f1 * 7 
+        var targetY = player.y + f1 * 7
         var targetZ = player.z + f2 * 7;
         e.API.executeCommand(player.world,'title ' + player.getName() + ' times 0 20 20');
         if(player.isSneaking()&&player.getMainhandItem().getDisplayName().contains(names10)){
@@ -62,9 +62,9 @@ function accumulatebar(now,total){
             bar += "§a|";
         } else {
             bar += "§7|";
-        }       
+        }
     }
-    bar += "§7]";   
+    bar += "§7]";
     return '"' + bar + '"';
 }
 function particleLine(world, x1, y1, z1, x2, y2, z2, resolution, particle, dx, dy, dz, dv, count, isBlocked, ifSpawn,strname){
@@ -90,6 +90,6 @@ function particleLine(world, x1, y1, z1, x2, y2, z2, resolution, particle, dx, d
         if(i==total-1&&ifSpawn){
             world.spawnClone(x, y, z,4,strname)
         }
-        world.spawnParticle(particle, x, y, z, dx, dy, dz, dv, count);        
+        world.spawnParticle(particle, x, y, z, dx, dy, dz, dv, count);
     }
 }

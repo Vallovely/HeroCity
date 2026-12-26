@@ -4,13 +4,13 @@
 //饕餮系列
 
 function tick(e){
-    if(e.player.getHunger()<=12){
+    if(e.player.getHunger()<=15){
         effect(e.player ,[{Potion:5,Effect:4,Tick:3}] ,null ,["§E§L◇§5饕餮颅冠§e§l◇","§E§L◇§5饕餮皮甲§e§l◇","§E§L◇§5饕餮皮裤§e§l◇","§E§L◇§5饕餮皮靴§e§l◇"], null, null, 2)
         effect(e.player ,[{Potion:5,Effect:9,Tick:3}] ,null ,["§E§L◇§5饕餮颅冠§e§l◇","§E§L◇§5饕餮皮甲§e§l◇","§E§L◇§5饕餮皮裤§e§l◇","§E§L◇§5饕餮皮靴§e§l◇"], null, null, 4)
     }
     effect(e.player ,[{Potion:15,Effect:1,Tick:3}] ,null ,["§e§l◇§5伊尔的眼罩§e§l◇§f",null,null,null], null, null, 1)
-    effect(e.player ,[{Potion:1,Effect:1,Tick:3}] ,null ,["§e§l◇§5伊尔的眼罩§e§l◇§f",null,null,null], null, null, 1)
-    effect(e.player ,[{Potion:1,Effect:1,Tick:3}] ,null ,["§E§L◇§5神经接入式合金颅骨§e§l◇","§E§L◇§5合金肋笼铠甲§e§l◇","§E§L◇§5自适应合金胫甲§e§l◇","§E§L◇§5全包围式合金胫靴§e§l◇"], null, null, 2)
+    //effect(e.player ,[{Potion:1,Effect:1,Tick:3}] ,null ,["§e§l◇§5伊尔的眼罩§e§l◇§f",null,null,null], null, null, 1)
+    //effect(e.player ,[{Potion:1,Effect:1,Tick:3}] ,null ,["§E§L◇§5神经接入式合金颅骨§e§l◇","§E§L◇§5合金肋笼铠甲§e§l◇","§E§L◇§5自适应合金胫甲§e§l◇","§E§L◇§5全包围式合金胫靴§e§l◇"], null, null, 2)
     effect(e.player ,[{Potion:1,Effect:2,Tick:3}] ,null ,["§E§L◇§5神经接入式合金颅骨§e§l◇","§E§L◇§5合金肋笼铠甲§e§l◇","§E§L◇§5自适应合金胫甲§e§l◇","§E§L◇§5全包围式合金胫靴§e§l◇"], null, null, 4)
 }
 
@@ -24,7 +24,7 @@ tick - 持续时间/s
 message - 播报(选填 不要就填null)
 
 armor 数组 [ 头盔 胸甲 护腿 靴子 ] 如无请填""
-main - 主手 
+main - 主手
 off - 副手
 
 item - 需要的套装件数
@@ -41,10 +41,10 @@ if(main != null){
 if( entity.mainhandItem.displayName.contains(main))
     m++
 }
-    
+
 if(off != null){
 if( entity.offhandItem.displayName.contains(off) )
-    m++ 
+    m++
 }
 
     if( m >= item){
